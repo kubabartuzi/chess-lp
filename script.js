@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
     leadSuccessSent = true;
     submitBtn.disabled = true;
 
-    formMessage.textContent = 'Demonstracja zakończona – dane nie zostały wysłane.';
+    formMessage.textContent = 'Demonstracja zakończona — dane nie zostały wysłane.';
     formMessage.className = 'form-message success';
 
     // Wysłanie sygnału do dataLayer (bez wartości pól z formularza!)
@@ -81,5 +81,49 @@ document.addEventListener('DOMContentLoaded', () => {
       event: 'lead_success',
       form_id: form.id
     });
+  });
+});
+
+// ---------------------------------------------------------------
+// Ustawienia prywatności (Cookiebot ładowany przez GTM)
+// ---------------------------------------------------------------
+document.addEventListener('DOMContentLoaded', () => {
+  const privacyBtn = document.getElementById('privacy-settings-btn');
+
+  // Przycisk ponownie otwiera okno zgód
+  if (privacyBtn) {
+    privacyBtn.addEventListener('click', () => {
+      if (window.Cookiebot && typeof window.Cookiebot.renew === 'function') {
+        window.Cookiebot.renew();
+      }
+    });
+  }
+
+  // Poprzedni stan zgód (null = jeszcze nie znamy)
+  let previousConsent = null;
+
+  // Po zapisaniu decyzji porównujemy stan poprzedni z nowym.
+  // Strona przeładowuje się tylko wtedy, gdy COFNIĘTO wcześniej udzieloną kategorię.
+  window.addEventListener('CookiebotOnConsentReady', () => {
+    const c = window.Cookiebot && window.Cookiebot.consent;
+    if (!c) return;
+
+    const current = {
+      preferences: !!c.preferences,
+      statistics: !!c.statistics,
+      marketing: !!c.marketing
+    };
+
+    const revoked = previousConsent !== null && (
+      (previousConsent.preferences && !current.preferences) ||
+      (previousConsent.statistics && !current.statistics) ||
+      (previousConsent.marketing && !current.marketing)
+    );
+
+    previousConsent = current;
+
+    if (revoked) {
+      window.location.reload();
+    }
   });
 });

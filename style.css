@@ -368,3 +368,29 @@ select:focus-visible {
     text-align: center;
   }
 }
+
+/* Stopka i przycisk ustawień prywatności */
+.site-footer {
+  padding: 24px 0 40px;
+  text-align: center;
+}
+
+.privacy-btn {
+  background: none;
+  border: none;
+  color: #262421;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+
+.privacy-btn:hover {
+  color: #769656;
+}
+
+.privacy-btn:focus-visible {
+  outline: 3px solid #e5a93c;
+  outline-offset: 2px;
+}
