@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gorący Kurs w Twojej Okolicy – Spersonalizowany kurs szachowy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero" id="hero">
+    <div class="container">
+      <p class="brand-name">Gorący Kurs w Twojej Okolicy</p>
+      <h1>
+        Grasz na chess.com?<br>
+        Na podstawie Twoich partii ułożymy plan nauki z jasnymi priorytetami treningowymi
+      </h1>
+
+      <div class="hero-bottom">
+        <p class="hero-lead">
+          Widzisz pojedyncze błędy po partii, ale wciąż przegrywasz tak samo i nie wiesz, od czego zacząć naukę?
+          Sprawdź kurs dopasowany do Twoich powtarzających się błędów.
+        </p>
+        <div class="hero-cta">
+          <a href="#formularz" id="cta-hero" class="btn-cta" data-cta-location="hero">
+            Zapisz się na wczesny dostęp
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="oferta" class="section">
+      <div class="container">
+        <h2>Oferta</h2>
+        <div class="two-columns">
+          <article class="card">
+            <h3>Główna korzyść</h3>
+            <p>
+              Wiesz dokładnie, nad czym pracować, zamiast przeglądać listę błędnych ruchów.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Wyróżnik kursu</h3>
+            <p>
+              Kurs jest spersonalizowany i wynika z Twoich własnych, powtarzających się błędów,
+              a nie jest ogólnym kursem dla wszystkich.
+            </p>
+          </article>
+        </div>
+        <div class="cta-wrapper">
+          <a href="#formularz" id="cta-oferta" class="btn-cta" data-cta-location="oferta">
+            Zapisz się na wczesny dostęp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="porownanie" class="section">
+      <div class="container">
+        <h2>Porównanie</h2>
+        <div class="two-columns">
+          <article class="card">
+            <h3>Darmowa analiza (chess.com)</h3>
+            <p>
+              Limit 1 analizy dziennie; wskazuje pojedyncze pomyłki po partii, bez podsumowania
+              powtarzających się schematów i bez kursów dopasowanych do błędów gracza.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Gorący Kurs w Twojej Okolicy</h3>
+            <p>
+              Zbiera powtarzające się schematy z Twoich partii na chess.com i zamienia je w jasne
+              priorytety treningowe oraz spersonalizowany plan nauki.
+            </p>
+          </article>
+        </div>
+        <div class="cta-wrapper">
+          <a href="#formularz" id="cta-porownanie" class="btn-cta" data-cta-location="porownanie">
+            Zapisz się na wczesny dostęp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="formularz" class="section">
+      <div class="container">
+        <h2>Formularz</h2>
+        <p class="form-note">
+          Formularz demonstracyjny – pola oznaczone gwiazdką (*) są wymagane.
+        </p>
+
+        <form id="lead-form" novalidate>
+          <div class="form-group">
+            <label for="email">E-mail <span aria-hidden="true">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="E-mail"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="elo">Przedział ELO <span aria-hidden="true">*</span></label>
+            <select id="elo" name="elo" required>
+              <option value="">Przedział ELO</option>
+              <option value="ponizej-800">Poniżej 800 ELO</option>
+              <option value="800-1000">800 – 1000 ELO</option>
+              <option value="1000-1200">1000 – 1200 ELO</option>
+              <option value="powyzej-1200">Powyżej 1200 ELO</option>
+            </select>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn-cta">
+            Zapisz się na wczesny dostęp do spersonalizowanego kursu
+          </button>
+
+          <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
